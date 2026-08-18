@@ -1,0 +1,63 @@
+@baseUrl = http://localhost:3333
+
+###
+
+# Создать первого
+# @name createVitya
+POST {{baseUrl}}/api/v1/game/join HTTP/1.1
+content-type: application/json
+
+{
+    "userName": "vitya",
+    "mapId": "map1"
+}
+
+### Создать второго
+
+POST {{baseUrl}}/api/v1/game/join HTTP/1.1
+content-type: application/json
+
+{
+    "userName": "katya",
+    "mapId": "map1"
+}
+
+###
+
+# Отправить запрос на состояние игры
+GET {{baseUrl}}/api/v1/game/state HTTP/1.1
+content-type: text/plain
+Authorization: Bearer {{createVitya.response.body.$.authToken}}
+
+### Меняем состояние псины
+POST {{baseUrl}}/api/v1/game/player/action HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{createVitya.response.body.$.authToken}}
+
+{
+    "move": "D"
+} 
+### Меняем состояние псины
+POST {{baseUrl}}/api/v1/game/player/action HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{createVitya.response.body.$.authToken}}
+
+{
+    "move": "R"
+} 
+
+
+###
+
+# Отправить запрос на состояние игры
+GET {{baseUrl}}/api/v1/game/state HTTP/1.1
+content-type: text/plain
+Authorization: Bearer {{createVitya.response.body.$.authToken}}
+
+### Выставляем временной сдвиг
+POST {{baseUrl}}/api/v1/game/tick HTTP/1.1
+Content-Type: application/json
+
+{
+    "timeDelta": 0.0
+} 

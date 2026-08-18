@@ -1,0 +1,16 @@
+@baseUrl = http://localhost:3333
+
+
+###
+
+GET {{baseUrl}}/api/v1/maps/map1 HTTP/1.1
+
+###
+
+
+GET {{baseUrl}}/api/v1/maps HTTP/1.1
+
+
+### error
+
+GET {{baseUrl}}/api/v1/maps/map1231 HTTP/1.1

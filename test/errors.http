@@ -1,0 +1,53 @@
+@baseUrl = http://localhost:3333
+
+GET {{baseUrl}}/index.html HTTP/1.1
+
+###
+# invalid header
+GET {{baseUrl}}/api/v1/game/join HTTP/1.1
+content-type: application/json
+
+{
+    "userName": "vitya",
+    "mapId": "map1"
+}
+
+
+###
+# error not map
+POST {{baseUrl}}/api/v1/game/join HTTP/1.1
+content-type: application/json
+
+{
+    "userName": "vitya",
+    "mapId": "map1213123"
+}
+
+###
+
+# error not name
+POST {{baseUrl}}/api/v1/game/join HTTP/1.1
+content-type: application/json
+
+{
+    "userName": "",
+    "mapId": "map1"
+}
+
+###
+
+# error not json
+POST {{baseUrl}}/api/v1/game/join HTTP/1.1
+content-type: application/json
+
+{
+    "userName": "v\""
+}
+
+###
+
+
+# Отправить запрос на количество пользователей
+GET {{baseUrl}}/api/v1/game/players HTTP/1.1
+content-type: text/plain
+Authorization: Bearer 

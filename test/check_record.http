@@ -1,0 +1,83 @@
+@baseUrl = http://localhost:3333
+
+###
+
+# Создать первого
+# @name createVitya
+POST {{baseUrl}}/api/v1/game/join HTTP/1.1
+content-type: application/json
+
+{
+    "userName": "vitya",
+    "mapId": "map1"
+}
+
+### Создать второго
+
+POST {{baseUrl}}/api/v1/game/join HTTP/1.1
+content-type: application/json
+
+{
+    "userName": "katya",
+    "mapId": "map1"
+}
+
+###
+# Отправить запрос на количество пользователей
+GET {{baseUrl}}/api/v1/game/players HTTP/1.1
+content-type: text/plain
+Authorization: Bearer {{createVitya.response.body.$.authToken}}
+
+
+### Выставляем временной сдвиг
+POST {{baseUrl}}/api/v1/game/tick HTTP/1.1
+Content-Type: application/json
+
+{
+    "timeDelta": 1000
+}
+
+### Меняем состояние псины
+POST {{baseUrl}}/api/v1/game/player/action HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{createVitya.response.body.$.authToken}}
+
+{
+    "move": "R"
+}
+
+### Отправить запрос на состояние игры
+GET {{baseUrl}}/api/v1/game/state HTTP/1.1
+content-type: text/plain
+Authorization: Bearer {{createVitya.response.body.$.authToken}}
+
+
+### Выставляем временной сдвиг
+POST {{baseUrl}}/api/v1/game/tick HTTP/1.1
+Content-Type: application/json
+
+{
+    "timeDelta": 1000
+}
+
+### Первые 100 записей (по умолчанию)
+GET {{baseUrl}}/api/v1/game/records HTTP/1.1
+
+### Записи с 0 по 50
+GET {{baseUrl}}/api/v1/game/records?start=0&maxItems=50
+
+### Записи с 0 по 1
+GET {{baseUrl}}/api/v1/game/records?start=0&maxItems=1
+
+### Записи с 100 по 199
+GET {{baseUrl}}/api/v1/game/records?start=1&maxItems=100
+
+### Записи с 50 по 149
+GET {{baseUrl}}/api/v1/game/records?start=50&maxItems=100
+
+
+### Записи с 100 по 250
+GET {{baseUrl}}/api/v1/game/records?start=100&maxItems=150
+
+### Записи с -50 по 149
+GET {{baseUrl}}/api/v1/game/records?start=-50&maxItems=100

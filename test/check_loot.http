@@ -1,0 +1,37 @@
+@baseUrl = http://localhost:3333
+
+# Создать первого
+# @name createVitya
+POST {{baseUrl}}/api/v1/game/join HTTP/1.1
+content-type: application/json
+
+{
+    "userName": "vitya",
+    "mapId": "map1"
+}
+
+###
+
+POST {{baseUrl}}/api/v1/game/join HTTP/1.1
+content-type: application/json
+
+{
+    "userName": "katya",
+    "mapId": "map1"
+}
+###
+
+POST {{baseUrl}}/api/v1/game/join HTTP/1.1
+content-type: application/json
+
+{
+    "userName": "katya",
+    "mapId": "town"
+}
+
+###
+
+# Отправить запрос на состояние игры
+GET {{baseUrl}}/api/v1/game/state HTTP/1.1
+content-type: text/plain
+Authorization: Bearer {{createVitya.response.body.$.authToken}}
